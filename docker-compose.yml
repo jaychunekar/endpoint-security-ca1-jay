@@ -1,0 +1,29 @@
+services:
+  alert-processor:
+    build: ./alert-processor
+    container_name: alert-processor
+    volumes:
+      - /var/ossec/logs/alerts:/alerts:ro
+      - ./audit-log:/audit-log
+      - ./remediation:/remediation:ro
+    environment:
+      - WAZUH_ALERT_FILE=/alerts/alerts.json
+      - AUDIT_LOG=/audit-log/actions.log
+      - OLLAMA_URL=http://192.168.68.109:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - security-net
+    restart: unless-stopped
+  remediation-engine:
+    build: ./remediation-engine
+    container_name: remediation-engine
+    volumes:
+      - ./audit-log:/audit-log
+      - ./remediation:/remediation:ro
+    networks:
+      - security-net
+    restart: unless-stopped
+networks:
+  security-net:
+    driver: bridge
