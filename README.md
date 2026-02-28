@@ -39,7 +39,3 @@ sudo docker compose up -d
 | Account Discovery | T1087 | Windows |
 | Brute Force SSH | T1110 | Linux |
 | Scheduled Task | T1053 | Windows |
-
-### AI Disclosure
-Claude AI was used to assist with implementation guidance,code structure, and architecture diagram generation.
-All technical implementation, configuration, and testing was performed by me.
